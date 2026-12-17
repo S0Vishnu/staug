@@ -1,6 +1,8 @@
 export const SITE_ORIGIN = 'https://staug.in'
 export const SITE_NAME = 'STAUG'
 export const SITE_EMAIL = 'business@staug.in'
+export const SITE_PHONE = '+91 80560 49489'
+export const SITE_PHONE_HREF = 'tel:+918056049489'
 
 /** Update when the public copy of a page changes. Used as sitemap lastmod. */
 export const CONTENT_UPDATED = '2026-11-26'

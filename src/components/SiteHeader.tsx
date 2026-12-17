@@ -195,6 +195,7 @@ export function SiteHeader() {
           <div className="mobile-menu-foot" style={{ '--i': links.length } as CSSProperties}>
             <Button to={cta.to}>{cta.label} →</Button>
             <div className="mobile-menu-contact">
+              <a href="tel:+918056049489">+91 80560 49489</a>
               <a href="mailto:business@staug.in">business@staug.in</a>
               <a href="https://staug.in">staug.in</a>
             </div>
