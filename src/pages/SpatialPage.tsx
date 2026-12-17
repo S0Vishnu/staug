@@ -4,8 +4,9 @@ import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { pages } from '../seo/site'
 import { PlotTwin } from '../features/spatial/PlotTwin'
+import { ProductConfigurator } from '../features/spatial/ProductConfigurator'
 import { PropertyTwin } from '../features/spatial/PropertyTwin'
-import { CommunityAerial, IconPlan, IconPlot } from '../illustrations/scenes'
+import { CommunityAerial, IconConfigurator, IconPlan, IconPlot, IconProduct } from '../illustrations/scenes'
 import '../styles/spatial.css'
 
 const sources = [
@@ -33,7 +34,7 @@ export function SpatialPage() {
         <div className="stack stack-lg">
           <Breadcrumbs items={pages.spatial.crumbs} />
           <p className="kicker">
-            <span className="mark">STAUG</span> · <span className="mark">S</span>patial <span className="mark">T</span>win <span className="mark">AUG</span>mentation
+            <span className="mark">STAUG</span> · Digital Twin
           </p>
           <h1 className="display display-xl">
             Let buyers walk through it <em>before it’s built.</em>
@@ -132,20 +133,73 @@ export function SpatialPage() {
         </div>
       </section>
 
-      <section className="container section stack stack-lg">
-        <div className="stack stack-sm measure">
-          <p className="eyebrow">How it works</p>
-          <h2 className="display display-lg">From drawings to a twin, in four steps.</h2>
+      <section id="product-twins" className="container section stack stack-lg">
+        <div className="split">
+          <div className="stack stack-sm measure">
+            <p className="eyebrow">Twin 03 · Product Twins &amp; Configurators</p>
+            <h2 className="display display-lg">Every detail inspected. Every option configured live.</h2>
+          </div>
+          <p className="body measure-sm">
+            Beyond land and buildings — interactive 1:1 product twins and real-time configurators built from your CAD models, material swatches and technical specs.
+          </p>
         </div>
-        <ol className="process">
-          {steps.map(([title, body], index) => (
-            <li key={title}>
-              <span className="process-no">0{index + 1}</span>
-              <h3 style={{ fontSize: 19 }}>{title}</h3>
-              <p className="body">{body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid-cards">
+          <article className="article">
+            <IconProduct />
+            <p className="fine">TWIN 03</p>
+            <h3 className="serif-title">Product Twins</h3>
+            <p className="body">
+              A 1:1 3D digital replica of your physical product — architectural joinery, modular interiors, lighting, hardware or bespoke fixtures — built to exact CAD tolerances and real-world material shaders.
+            </p>
+            <ul className="points">
+              {[
+                'True-to-spec 3D geometry from STEP, CAD or BIM files',
+                'Physically accurate metals, timber, stone and glass',
+                'Elevation, 3/4 orbit, exploded assembly and dimension views',
+                'Ready for websites, showrooms and broker presentations',
+              ].map((item) => (
+                <li key={item}><span className="diamond" aria-hidden="true">◆</span>{item}</li>
+              ))}
+            </ul>
+          </article>
+          <article className="article is-featured">
+            <IconConfigurator />
+            <p className="fine">INTERACTIVE ENGINE</p>
+            <h3 className="serif-title">Product Configurators</h3>
+            <p className="body">
+              Real-time customization layered onto the Product Twin. Buyers and sales teams switch finishes, hardware, dimensions and variants on screen with instant SKU and price updates.
+            </p>
+            <ul className="points">
+              {[
+                'Live finish, material, trim and optic swatches',
+                'Rule-checked modular sizes and upgrade combinations',
+                'Instant SKU generation, lead time and pricing readout',
+                'Captures buyer specifications straight to your sales team',
+              ].map((item) => (
+                <li key={item}><span className="diamond" aria-hidden="true">◆</span>{item}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+        <ProductConfigurator />
+      </section>
+
+      <section className="band">
+        <div className="container section stack stack-lg">
+          <div className="stack stack-sm measure">
+            <p className="eyebrow">How it works</p>
+            <h2 className="display display-lg">From drawings to a twin, in four steps.</h2>
+          </div>
+          <ol className="process">
+            {steps.map(([title, body], index) => (
+              <li key={title}>
+                <span className="process-no">0{index + 1}</span>
+                <h3 style={{ fontSize: 19 }}>{title}</h3>
+                <p className="body">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section id="cta" className="paper">
@@ -159,7 +213,7 @@ export function SpatialPage() {
           </p>
           <div className="cluster" style={{ justifyContent: 'center' }}>
             <Button href="mailto:business@staug.in" variant="ink">Start your digital twin</Button>
-            <Button to="/staff" variant="line">Discover Staff Augmentation</Button>
+            <Button to="/staff" variant="line">Discover Staffing</Button>
           </div>
         </div>
       </section>

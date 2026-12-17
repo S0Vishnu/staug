@@ -7,8 +7,9 @@ import { Logo } from './Logo'
 type Item = { to: string; label: string; end?: boolean }
 
 const links: Item[] = [
-  { to: '/staff', label: 'Staff Augmentation' },
-  { to: '/spatial', label: 'Spatial Augmentation' },
+  { to: '/staff', label: 'Staffing' },
+  { to: '/spatial', label: 'Digital Twin' },
+  { to: '/media', label: 'Media' },
   { to: '/about', label: 'About us' },
   { to: '#contact', label: 'Contact' },
 ]
@@ -16,6 +17,7 @@ const links: Item[] = [
 function ctaFor(pathname: string) {
   if (pathname.startsWith('/staff')) return { to: '/staff#cta', label: 'Hire talent' }
   if (pathname.startsWith('/spatial')) return { to: '/spatial#cta', label: 'Start a twin' }
+  if (pathname.startsWith('/media')) return { to: '/media#cta', label: 'Start a campaign' }
   return { to: '#contact', label: 'Book a consultation' }
 }
 

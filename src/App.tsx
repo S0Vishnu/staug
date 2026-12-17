@@ -8,6 +8,7 @@ import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
+import { MediaPage } from './pages/MediaPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SpatialPage } from './pages/SpatialPage'
 import { StaffPage } from './pages/StaffPage'
@@ -32,6 +33,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/staff" element={<StaffPage />} />
         <Route path="/spatial" element={<SpatialPage />} />
+        <Route path="/media" element={<MediaPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />

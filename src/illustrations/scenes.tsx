@@ -87,3 +87,44 @@ export function IconPlan() {
     </svg>
   )
 }
+
+export function IconProduct() {
+  return (
+    <svg className="icon" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M28 7 46 17v22L28 49 10 39V17z" />
+      <path d="M10 17l18 10 18-10M28 27v22" />
+      <path d="M19 12l18 10M28 7v10" opacity="0.65" />
+      <circle cx="28" cy="27" r="3" />
+    </svg>
+  )
+}
+
+export function IconMedia() {
+  return (
+    <svg className="icon icon-lg" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M8 19v10h7l14 9V10L15 19H8z" />
+      <path d="M13 29l2.5 9.5M34 17c3.5 3.5 3.5 10.5 0 14M39 12c6 6 6 18 0 24" />
+    </svg>
+  )
+}
+
+export function HeroMedia() {
+  return (
+    <Scene
+      src="/illustrations/hero-media.png?v=3d"
+      alt="Ascending gold architectural bars with a growth trajectory line and flowing gold waves"
+      caption="Media · Campaigns · Conversion"
+    />
+  )
+}
+
+export function IconConfigurator() {
+  return (
+    <svg className="icon" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M10 16h36M10 28h36M10 40h36" />
+      <circle cx="20" cy="16" r="4.5" fill="var(--ink)" />
+      <circle cx="36" cy="28" r="4.5" fill="var(--ink)" />
+      <circle cx="24" cy="40" r="4.5" fill="var(--ink)" />
+    </svg>
+  )
+}

@@ -3,24 +3,17 @@ import type { KeyboardEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { roles } from '../../data/talent'
-import { IconCube, IconPeople, IconPlan, IconPlot } from '../../illustrations/scenes'
+import { IconCube, IconMedia, IconPeople, IconPlan, IconPlot } from '../../illustrations/scenes'
 import '../../styles/home.css'
 
-type PracticeId = 'staff' | 'spatial'
+type PracticeId = 'staff' | 'spatial' | 'media'
 
-const order: PracticeId[] = ['staff', 'spatial']
+const order: PracticeId[] = ['staff', 'spatial', 'media']
 
 const labels: Record<PracticeId, ReactNode> = {
-  staff: (
-    <>
-      <span className="mark">ST</span>aff <span className="mark">AUG</span>mentation
-    </>
-  ),
-  spatial: (
-    <>
-      <span className="mark">S</span>patial <span className="mark">T</span>win <span className="mark">AUG</span>mentation
-    </>
-  ),
+  staff: 'Staffing',
+  spatial: 'Digital Twin',
+  media: 'Media',
 }
 
 const staffGains = [
@@ -76,7 +69,7 @@ function StaffPanel() {
           <div><strong>03</strong><span>Workforce types</span></div>
         </div>
         <div className="cluster">
-          <Button to="/staff">Explore Staff Augmentation →</Button>
+          <Button to="/staff">Explore Staffing →</Button>
           <Button to="/staff#models" variant="ghost">Engagement models</Button>
         </div>
       </div>
@@ -127,12 +120,12 @@ function SpatialPanel() {
           3D digital twins of real estate — from the master plot down to every apartment — with 360° rendered interiors built from your brochures, CAD layouts, palettes and unit plans.
         </p>
         <div className="practice-stats">
-          <div><strong>02</strong><span>Digital twins</span></div>
+          <div><strong>03</strong><span>Twin formats</span></div>
           <div><strong>360°</strong><span>Interiors</span></div>
-          <div><strong>04</strong><span>Steps to launch</span></div>
+          <div><strong>Live</strong><span>Configurators</span></div>
         </div>
         <div className="cluster">
-          <Button to="/spatial">Explore Spatial Augmentation →</Button>
+          <Button to="/spatial">Explore Digital Twin →</Button>
           <Button to="/spatial#demo" variant="ghost">Try the live demo</Button>
         </div>
       </div>
@@ -168,10 +161,72 @@ function SpatialPanel() {
   )
 }
 
+const mediaCapabilities = [
+  ['Performance & Paid Media', 'Search, Meta, YouTube and LinkedIn campaigns built around qualified pipeline.'],
+  ['Search & Content Growth', 'Technical SEO, high-intent landing pages and editorial copy that compounds demand.'],
+  ['Social & Launch Creatives', 'Short-form video, 3D twin cutdowns and ad suites crafted for every funnel stage.'],
+  ['Attribution & CRO', 'Server-side tracking, CRM lead routing and conversion rate optimisation.'],
+]
+
+const mediaTracks = [
+  ['Launch & Creative Studio', 'Campaign visuals, reels & landing pages.'],
+  ['Performance & Growth Retainer', 'Always-on acquisition, SEO & reporting.'],
+]
+
+function MediaPanel() {
+  return (
+    <div className="practice-grid">
+      <div className="stack stack-md">
+        <div className="practice-head">
+          <span className="meta">03</span>
+          <IconMedia />
+        </div>
+        <h2 className="display display-lg">
+          Digital marketing built for <em>measurable demand.</em>
+        </h2>
+        <p className="body">
+          Performance campaigns, SEO, social storytelling and conversion-focused creatives — turning attention and your Digital Twins into qualified buyer pipeline.
+        </p>
+        <div className="practice-stats">
+          <div><strong>06</strong><span>Channels &amp; CRO</span></div>
+          <div><strong>02</strong><span>Studio tracks</span></div>
+          <div><strong>04</strong><span>Steps to scale</span></div>
+        </div>
+        <div className="cluster">
+          <Button to="/media">Explore Media →</Button>
+          <Button to="/media#tracks" variant="ghost">See service tracks</Button>
+        </div>
+      </div>
+
+      <div className="stack stack-md">
+        <ul className="practice-list">
+          {mediaCapabilities.map(([title, body], index) => (
+            <li key={title}>
+              <span className="practice-list-no">0{index + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="practice-models">
+          {mediaTracks.map(([title, line]) => (
+            <Link key={title} to="/media#tracks" className="practice-model">
+              <span className="practice-model-title">{title}</span>
+              <span className="mark">{line}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function PracticeTabs() {
   const [active, setActive] = useState<PracticeId>('staff')
   const [direction, setDirection] = useState<'left' | 'right'>('right')
-  const tabRefs = useRef<Record<PracticeId, HTMLButtonElement | null>>({ staff: null, spatial: null })
+  const tabRefs = useRef<Record<PracticeId, HTMLButtonElement | null>>({ staff: null, spatial: null, media: null })
   const indicatorRef = useRef<HTMLSpanElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
@@ -277,7 +332,7 @@ export function PracticeTabs() {
         className="container practice-panel"
         data-direction={direction}
       >
-        {active === 'staff' ? <StaffPanel /> : <SpatialPanel />}
+        {active === 'staff' ? <StaffPanel /> : active === 'spatial' ? <SpatialPanel /> : <MediaPanel />}
       </div>
     </section>
   )

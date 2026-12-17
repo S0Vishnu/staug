@@ -97,7 +97,7 @@ export function StaffPage() {
         <div className="stack stack-lg">
           <Breadcrumbs items={pages.staff.crumbs} />
           <p className="kicker">
-            <span className="mark">STAUG</span> · <span className="mark">ST</span>aff <span className="mark">AUG</span>mentation
+            <span className="mark">STAUG</span> · Staffing
           </p>
           <h1 className="display display-xl">
             Build Faster.
@@ -300,7 +300,7 @@ export function StaffPage() {
           </p>
           <div className="cluster" style={{ justifyContent: 'center' }}>
             <Button href="mailto:business@staug.in">Talk to our team</Button>
-            <Button to="/spatial" variant="ghost">Discover Spatial Augmentation</Button>
+            <Button to="/spatial" variant="ghost">Discover Digital Twin</Button>
           </div>
         </div>
       </section>

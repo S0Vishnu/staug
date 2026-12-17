@@ -7,7 +7,8 @@ const pages = [
   { file: 'index.html', path: '/', phrase: 'We augment what builds a business', index: true },
   { file: 'staff.html', path: '/staff', phrase: 'Build Faster.', index: true },
   { file: 'spatial.html', path: '/spatial', phrase: 'Let buyers walk through it', index: true },
-  { file: 'about.html', path: '/about', phrase: 'Two specialised practices.', index: true },
+  { file: 'media.html', path: '/media', phrase: 'Digital marketing built for', index: true },
+  { file: 'about.html', path: '/about', phrase: 'Three specialised practices.', index: true },
   { file: '404.html', path: '/404', phrase: 'This page is not on STAUG.', index: false },
 ]
 const routes = new Set(pages.map((page) => page.path))

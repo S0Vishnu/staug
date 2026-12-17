@@ -3,7 +3,7 @@ import { Button } from '../components/Button'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { PracticeTabs } from '../features/home/PracticeTabs'
-import { IconCube, IconPeople, HeroHome } from '../illustrations/scenes'
+import { IconCube, IconMedia, IconPeople, HeroHome } from '../illustrations/scenes'
 import { homeFaqs } from '../seo/site'
 
 const principles = [
@@ -34,11 +34,12 @@ export function HomePage() {
             We augment what builds a business — its <em>people</em> and its <em>spaces</em>.
           </h1>
           <p className="lede measure-sm">
-            STAUG brings pre-vetted technology professionals into your teams, and turns real estate brochures, CAD layouts and floor plans into immersive 3D digital twins your buyers can walk through.
+            STAUG brings pre-vetted technology professionals into your teams, turns CAD layouts and floor plans into immersive 3D digital twins &amp; configurators, and drives demand with performance digital marketing media.
           </p>
           <div className="cluster">
-            <Button to="/staff">Staff Augmentation →</Button>
-            <Button to="/spatial" variant="ghost">Spatial Augmentation →</Button>
+            <Button to="/staff">Staffing →</Button>
+            <Button to="/spatial" variant="ghost">Digital Twin →</Button>
+            <Button to="/media" variant="ghost">Media →</Button>
           </div>
         </div>
         <HeroHome />
@@ -49,20 +50,18 @@ export function HomePage() {
       <section className="container section stack stack-lg">
         <div className="stack stack-sm measure">
           <p className="eyebrow">Our businesses</p>
-          <h2 className="display display-lg">Two specialised practices. One standard of precision.</h2>
+          <h2 className="display display-lg">Three specialised practices. One standard of precision.</h2>
           <p className="body">
-            <Link to="/about">About STAUG</Link> explains how staff augmentation and spatial digital twins sit together.
+            <Link to="/about">About STAUG</Link> explains how Staffing, Digital Twin and Media sit together.
           </p>
         </div>
-        <div className="grid-cards">
+        <div className="grid-3">
           <Link className="card" to="/staff" data-cursor="Explore">
             <div className="split" style={{ alignItems: 'center' }}>
               <span className="meta">01</span>
               <IconPeople />
             </div>
-            <h3 className="serif-title">
-              <span className="mark">ST</span>aff <span className="mark">AUG</span>mentation
-            </h3>
+            <h3 className="serif-title">Staffing</h3>
             <p className="body">
               Skilled, pre-vetted IT professionals who integrate into your teams and workflows — so you scale capability on demand, without the timelines of traditional hiring.
             </p>
@@ -71,25 +70,39 @@ export function HomePage() {
               <span className="chip">Contractors</span>
               <span className="chip">Temporary workers</span>
             </div>
-            <span className="card-link">Explore Staff Augmentation →</span>
+            <span className="card-link">Explore Staffing →</span>
           </Link>
           <Link className="card" to="/spatial" data-cursor="Explore">
             <div className="split" style={{ alignItems: 'center' }}>
               <span className="meta">02</span>
               <IconCube />
             </div>
-            <h3 className="serif-title">
-              <span className="mark">S</span>patial <span className="mark">T</span>win <span className="mark">AUG</span>mentation
-            </h3>
+            <h3 className="serif-title">Digital Twin</h3>
             <p className="body">
-              3D digital twins of real estate — from the master plot down to every apartment — with 360° rendered interiors built from your brochures, CAD layouts, palettes and unit plans.
+              3D digital twins and live product configurators — from master plots and 360° interiors down to bespoke customizable products built from CAD.
             </p>
             <div className="cluster">
               <span className="chip">Plot Twin</span>
               <span className="chip">Property Twin</span>
-              <span className="chip">360° interiors</span>
+              <span className="chip">Product Configurator</span>
             </div>
-            <span className="card-link">Explore Spatial Augmentation →</span>
+            <span className="card-link">Explore Digital Twin →</span>
+          </Link>
+          <Link className="card" to="/media" data-cursor="Explore">
+            <div className="split" style={{ alignItems: 'center' }}>
+              <span className="meta">03</span>
+              <IconMedia />
+            </div>
+            <h3 className="serif-title">Media</h3>
+            <p className="body">
+              Digital marketing built for measurable demand — performance campaigns, SEO, launch creatives and conversion funnels that turn attention into qualified buyers.
+            </p>
+            <div className="cluster">
+              <span className="chip">Paid Media</span>
+              <span className="chip">SEO &amp; Content</span>
+              <span className="chip">Launch Creatives</span>
+            </div>
+            <span className="card-link">Explore Media →</span>
           </Link>
         </div>
       </section>

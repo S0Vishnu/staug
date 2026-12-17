@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
-import { IconCube, IconPeople } from '../illustrations/scenes'
+import { IconCube, IconMedia, IconPeople } from '../illustrations/scenes'
 import { pages, SITE_EMAIL } from '../seo/site'
 
 const principles = [
@@ -32,18 +32,21 @@ export function AboutPage() {
           <Breadcrumbs items={pages.about.crumbs} />
           <p className="eyebrow">About us</p>
           <h1 className="display display-hero">
-            Two specialised practices. <em>One standard of precision.</em>
+            Three specialised practices. <em>One standard of precision.</em>
           </h1>
           <p className="lede measure-sm">
-            STAUG augments the two things a business is built on: the people who make it, and the spaces it sells. Both practices start from your exact requirements and stay with you until the work is in place.
+            STAUG augments what a business is built and grown on: the people who build it, the digital twins that let buyers experience it, and the media that brings demand to it.
           </p>
         </div>
         <div className="stack stack-lg">
           <p className="body">
-            <span className="mark">ST</span>aff <span className="mark">AUG</span>mentation brings pre-vetted technology professionals into your teams — employees, contractors and temporary specialists — without the timelines of traditional hiring.
+            <span className="mark">Staffing</span> brings pre-vetted technology professionals into your teams — employees, contractors and temporary specialists — without the timelines of traditional hiring.
           </p>
           <p className="body">
-            <span className="mark">S</span>patial <span className="mark">T</span>win <span className="mark">AUG</span>mentation turns brochures, CAD layouts, palettes and floor plans into 3D digital twins buyers can walk through before a project is built.
+            <span className="mark">Digital Twin</span> turns brochures, CAD layouts, palettes and floor plans into 3D digital twins and interactive product configurators buyers can explore before anything is built.
+          </p>
+          <p className="body">
+            <span className="mark">Media</span> runs performance campaigns, SEO, social storytelling and launch creatives so your product and brand reach qualified buyers.
           </p>
         </div>
       </section>
@@ -65,32 +68,39 @@ export function AboutPage() {
           <p className="eyebrow">The practices</p>
           <h2 className="display display-lg">People, and the places they sell.</h2>
         </div>
-        <div className="grid-cards">
+        <div className="grid-3">
           <Link className="card" to="/staff" data-cursor="Explore">
             <div className="split" style={{ alignItems: 'center' }}>
               <span className="meta">01</span>
               <IconPeople />
             </div>
-            <h3 className="serif-title">
-              <span className="mark">ST</span>aff <span className="mark">AUG</span>mentation
-            </h3>
+            <h3 className="serif-title">Staffing</h3>
             <p className="body">
               Skilled, pre-vetted IT professionals who integrate into your teams and workflows — so you scale capability on demand.
             </p>
-            <span className="card-link">Explore Staff Augmentation →</span>
+            <span className="card-link">Explore Staffing →</span>
           </Link>
           <Link className="card" to="/spatial" data-cursor="Explore">
             <div className="split" style={{ alignItems: 'center' }}>
               <span className="meta">02</span>
               <IconCube />
             </div>
-            <h3 className="serif-title">
-              <span className="mark">S</span>patial <span className="mark">T</span>win <span className="mark">AUG</span>mentation
-            </h3>
+            <h3 className="serif-title">Digital Twin</h3>
             <p className="body">
-              Plot Twins and Property Twins, from the master layout down to a 360° rendered room, built from the documents you already have.
+              Plot Twins, Property Twins and Product Configurators built from the CAD files and documents you already have.
             </p>
-            <span className="card-link">Explore Spatial Augmentation →</span>
+            <span className="card-link">Explore Digital Twin →</span>
+          </Link>
+          <Link className="card" to="/media" data-cursor="Explore">
+            <div className="split" style={{ alignItems: 'center' }}>
+              <span className="meta">03</span>
+              <IconMedia />
+            </div>
+            <h3 className="serif-title">Media</h3>
+            <p className="body">
+              Performance digital marketing, SEO, social storytelling and launch creatives tied directly to qualified pipeline.
+            </p>
+            <span className="card-link">Explore Media →</span>
           </Link>
         </div>
       </section>
@@ -99,10 +109,10 @@ export function AboutPage() {
         <p className="eyebrow">How an engagement starts</p>
         <h2 className="display display-lg">Tell us what needs to grow.</h2>
         <p className="body">
-          Say whether you need people, a digital twin, or both. STAUG replies with a proposal shaped around your scope, timeline and scale — the same standard used for staffing and for spatial work.
+          Say whether you need people, a digital twin, media campaigns, or all three. STAUG replies with a proposal shaped around your scope, timeline and scale.
         </p>
         <p className="body">
-          Email <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>, or use the enquiry form on this page. The detailed offers live on <Link to="/staff">staff augmentation</Link> and <Link to="/spatial">spatial augmentation</Link>.
+          Email <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>, or use the enquiry form on this page. Detailed offers live on <Link to="/staff">Staffing</Link>, <Link to="/spatial">Digital Twin</Link> and <Link to="/media">Media</Link>.
         </p>
       </section>
 

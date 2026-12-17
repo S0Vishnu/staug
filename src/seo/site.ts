@@ -9,10 +9,10 @@ export const OG_IMAGE = {
   path: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'STAUG — staff augmentation and real estate digital twins',
+  alt: 'STAUG — staffing, digital twins and digital marketing media',
 } as const
 
-export type PageId = 'home' | 'staff' | 'spatial' | 'about' | 'notFound'
+export type PageId = 'home' | 'staff' | 'spatial' | 'media' | 'about' | 'notFound'
 
 export type Crumb = { name: string; path: string }
 
@@ -34,9 +34,9 @@ export const pages = {
     id: 'home',
     path: '/',
     file: 'index.html',
-    title: 'STAUG — IT Staff Augmentation & Real Estate Digital Twins',
+    title: 'STAUG — Staffing, Digital Twins & Media Marketing',
     description:
-      'STAUG places pre-vetted IT professionals into your team and builds 3D digital twins of real estate from brochures, CAD layouts and floor plans.',
+      'STAUG provides pre-vetted IT staffing, interactive 3D digital twins and product configurators, and performance-driven digital marketing media.',
     robots: indexable,
     index: true,
     crumbs: [{ name: 'Home', path: '/' }],
@@ -45,37 +45,51 @@ export const pages = {
     id: 'staff',
     path: '/staff',
     file: 'staff.html',
-    title: 'IT Staff Augmentation Services | STAUG',
+    title: 'IT Staffing Services | STAUG',
     description:
-      'Scale your technology team with pre-vetted IT professionals. Project-based or dedicated staff augmentation across engineering, design, data, AI and enterprise systems.',
+      'Scale your technology team with pre-vetted IT professionals. Project-based or dedicated staffing across engineering, design, data, AI and enterprise systems.',
     robots: indexable,
     index: true,
     crumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Staff Augmentation', path: '/staff' },
+      { name: 'Staffing', path: '/staff' },
     ],
   },
   spatial: {
     id: 'spatial',
     path: '/spatial',
     file: 'spatial.html',
-    title: '3D Digital Twins for Real Estate | STAUG',
+    title: 'Digital Twin & Product Configurators | STAUG',
     description:
-      'Plot Twins and Property Twins for developers and builders. Buyers explore plotted layouts and 360° apartment interiors built from your CAD, brochures and floor plans.',
+      'Plot Twins, Property Twins, Product Twins and interactive configurators. Buyers explore layouts, 360° interiors and customizable products built from CAD.',
     robots: indexable,
     index: true,
     crumbs: [
       { name: 'Home', path: '/' },
-      { name: 'Spatial Augmentation', path: '/spatial' },
+      { name: 'Digital Twin', path: '/spatial' },
+    ],
+  },
+  media: {
+    id: 'media',
+    path: '/media',
+    file: 'media.html',
+    title: 'Media & Digital Marketing Services | STAUG',
+    description:
+      'Performance media, SEO, social storytelling and conversion-focused creatives by STAUG — turning digital presence and 3D twins into qualified pipeline.',
+    robots: indexable,
+    index: true,
+    crumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Media', path: '/media' },
     ],
   },
   about: {
     id: 'about',
     path: '/about',
     file: 'about.html',
-    title: 'About STAUG | Staff & Spatial Augmentation',
+    title: 'About STAUG | Staffing, Digital Twin & Media',
     description:
-      'STAUG is two practices: IT staff augmentation for technology teams, and spatial digital twins that let real estate buyers walk through a project before it is built.',
+      'STAUG brings together three practices: IT staffing for technology teams, 3D digital twins & configurators, and performance-led digital marketing media.',
     robots: indexable,
     index: true,
     crumbs: [
@@ -88,7 +102,7 @@ export const pages = {
     path: '/404',
     file: '404.html',
     title: 'Page not found | STAUG',
-    description: 'This page does not exist on STAUG. Visit staff augmentation, spatial digital twins, or the homepage.',
+    description: 'This page does not exist on STAUG. Visit staffing, digital twin, media marketing, or the homepage.',
     robots: 'noindex, follow',
     index: false,
     crumbs: [
@@ -98,7 +112,7 @@ export const pages = {
   },
 } as const satisfies Record<PageId, PageSeo>
 
-export const prerenderRoutes = [pages.home, pages.staff, pages.spatial, pages.about, pages.notFound]
+export const prerenderRoutes = [pages.home, pages.staff, pages.spatial, pages.media, pages.about, pages.notFound]
 
 export type Faq = {
   question: string
@@ -111,35 +125,35 @@ export const homeFaqs: Faq[] = [
   {
     question: 'What does STAUG do?',
     answer:
-      'STAUG augments the people and spaces that build a business. Staff augmentation places pre-vetted technology professionals into your teams. Spatial augmentation turns brochures, CAD layouts and floor plans into 3D digital twins buyers can walk through.',
+      'STAUG augments what builds and grows a business across three practices: Staffing places pre-vetted technology professionals into your teams, Digital Twin turns CAD and floor plans into interactive 3D twins and product configurators, and Media drives measurable demand through digital marketing.',
     to: '/about',
-    link: 'About the two practices',
+    link: 'About the three practices',
   },
   {
-    question: 'How does staff augmentation work?',
+    question: 'How does Staffing work?',
     answer:
       'There are two engagement models. Project-based work covers an agreed scope, timeline and deliverables. Dedicated resource engagements add professionals to your team for a defined period, under your direction. Workforce types include employees, contractors and temporary workers.',
     to: '/staff',
-    link: 'See staff augmentation',
+    link: 'See Staffing',
   },
   {
-    question: 'What is a Plot Twin?',
+    question: 'What is a Digital Twin and Product Configurator?',
     answer:
-      'A Plot Twin is a 3D digital twin of a plotted land layout. Plots, roads and boundaries come from the approved layout, with live availability so buyers can browse plot by plot.',
-    to: '/spatial#plot-demo',
-    link: 'Explore a Plot Twin',
+      'Our Digital Twin practice builds Plot Twins for plotted layouts, Property Twins with 360° interiors, and interactive Product Twins & Configurators where buyers customize finishes, hardware and dimensions live.',
+    to: '/spatial',
+    link: 'Explore Digital Twin',
   },
   {
-    question: 'What is a Property Twin?',
+    question: 'What does STAUG Media cover?',
     answer:
-      'A Property Twin is a digital twin of an apartment project. Buyers pick a floor, choose a unit, study its plan and step inside a 360° rendered interior built from the builder’s specifications.',
-    to: '/spatial#demo',
-    link: 'Explore a Property Twin',
+      'STAUG Media handles performance paid media, SEO, social storytelling, launch creatives and conversion-focused landing pages — connecting your brand and digital twins directly to qualified buyer pipeline.',
+    to: '/media',
+    link: 'Explore Media',
   },
   {
     question: 'How do I contact STAUG?',
     answer:
-      'Email business@staug.in or send an enquiry from any page. STAUG replies with a proposal for staff augmentation, a digital twin, or both.',
+      'Email business@staug.in or send an enquiry from any page. STAUG replies with a proposal for Staffing, Digital Twin, Media, or a combined engagement.',
     to: '/#contact',
     link: 'Send an enquiry',
   },

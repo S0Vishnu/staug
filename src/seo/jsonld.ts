@@ -14,7 +14,7 @@ const organization = {
     url: `${SITE_ORIGIN}/favicon.svg`,
   },
   description:
-    'STAUG augments the people and spaces that build a business — pre-vetted technology talent, and 3D digital twins of real estate.',
+    'STAUG augments what builds and grows a business — pre-vetted technology staffing, 3D digital twins & configurators, and digital marketing media.',
 }
 
 const website = {
@@ -64,8 +64,8 @@ function breadcrumbs(id: PageId) {
 const staffService = {
   '@type': 'Service',
   '@id': `${SITE_ORIGIN}/staff#service`,
-  name: 'Staff Augmentation',
-  serviceType: 'IT staff augmentation',
+  name: 'Staffing',
+  serviceType: 'IT staffing',
   url: `${SITE_ORIGIN}/staff`,
   provider: { '@id': organizationId },
   description: pages.staff.description,
@@ -78,14 +78,28 @@ const staffService = {
 const spatialService = {
   '@type': 'Service',
   '@id': `${SITE_ORIGIN}/spatial#service`,
-  name: 'Spatial Augmentation',
-  serviceType: 'Real estate digital twin',
+  name: 'Digital Twin',
+  serviceType: '3D digital twins and product configurators',
   url: `${SITE_ORIGIN}/spatial`,
   provider: { '@id': organizationId },
   description: pages.spatial.description,
   audience: {
     '@type': 'BusinessAudience',
-    audienceType: 'Real estate developers, builders and agencies',
+    audienceType: 'Real estate developers, builders, product brands and agencies',
+  },
+}
+
+const mediaService = {
+  '@type': 'Service',
+  '@id': `${SITE_ORIGIN}/media#service`,
+  name: 'Media',
+  serviceType: 'Digital marketing and performance media',
+  url: `${SITE_ORIGIN}/media`,
+  provider: { '@id': organizationId },
+  description: pages.media.description,
+  audience: {
+    '@type': 'BusinessAudience',
+    audienceType: 'Growth-focused brands, real estate developers and technology businesses',
   },
 }
 
@@ -113,6 +127,7 @@ export function buildGraph(id: PageId) {
   if (id === 'home') graph.push(faqPage)
   if (id === 'staff') graph.push(staffService)
   if (id === 'spatial') graph.push(spatialService)
+  if (id === 'media') graph.push(mediaService)
 
   return {
     '@context': 'https://schema.org',

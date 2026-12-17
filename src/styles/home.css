@@ -73,6 +73,11 @@
   color: var(--gold);
 }
 
+.practice-glyph[data-active="media"] {
+  transform: rotate(90deg);
+  color: var(--gold-2);
+}
+
 .practice-indicator {
   position: absolute;
   left: 0;

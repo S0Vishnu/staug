@@ -9,12 +9,13 @@ export function SiteFooter() {
         <p className="footer-brand">
           <Logo height={22} />
           <span className="divider" aria-hidden="true" />
-          <span>Staff Augmentation · Spatial Augmentation</span>
+          <span>Staffing · Digital Twin · Media</span>
         </p>
         <nav className="footer-links" aria-label="Footer">
           <Link to="/">Home</Link>
-          <Link to="/staff">Staff Augmentation</Link>
-          <Link to="/spatial">Spatial Augmentation</Link>
+          <Link to="/staff">Staffing</Link>
+          <Link to="/spatial">Digital Twin</Link>
+          <Link to="/media">Media</Link>
           <Link to="/about">About</Link>
           <Link to={{ hash: 'contact' }}>Contact</Link>
         </nav>

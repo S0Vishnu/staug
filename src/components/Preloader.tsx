@@ -58,10 +58,10 @@ export function Preloader() {
       <div className="pl-panel pl-bottom" />
       <div className="pl-center" aria-hidden="true">
         <Logo className="pl-logo" />
-        <p className="pl-tag">Staff · Spatial · Augmentation</p>
+        <p className="pl-tag">Staffing · Digital Twin · Media</p>
       </div>
       <div className="pl-foot" aria-hidden="true">
-        <span>People &amp; spaces, augmented</span>
+        <span>People, twins &amp; media</span>
         <span ref={countRef} className="pl-count">000</span>
       </div>
       <span className="pl-bar" aria-hidden="true">

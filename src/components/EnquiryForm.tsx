@@ -3,10 +3,13 @@ import { useState, type FormEvent } from 'react'
 import { Button } from './Button'
 
 const interests = [
-  'Staff Augmentation — Project-based',
-  'Staff Augmentation — Dedicated resources',
-  'Spatial Augmentation — Plot Twin',
-  'Spatial Augmentation — Property Twin',
+  'Staffing — Project-based',
+  'Staffing — Dedicated resources',
+  'Digital Twin — Plot Twin',
+  'Digital Twin — Property Twin',
+  'Digital Twin — Product Twin & Configurator',
+  'Media — Digital Marketing & Performance',
+  'Media — Brand & Launch Creatives',
 ]
 
 type Fields = {
