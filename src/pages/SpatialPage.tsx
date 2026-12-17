@@ -1,8 +1,6 @@
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Button } from '../components/Button'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
-import { pages } from '../seo/site'
 import { PlotTwin } from '../features/spatial/PlotTwin'
 import { ProductConfigurator } from '../features/spatial/ProductConfigurator'
 import { PropertyTwin } from '../features/spatial/PropertyTwin'
@@ -32,7 +30,6 @@ export function SpatialPage() {
       <PageMeta page="spatial" />
       <section className="container hero grid-2">
         <div className="stack stack-lg">
-          <Breadcrumbs items={pages.spatial.crumbs} />
           <p className="kicker">
             <span className="mark">STAUG</span> · Digital Twin
           </p>
@@ -44,7 +41,6 @@ export function SpatialPage() {
           </p>
           <div className="cluster">
             <Button to="/spatial#demo">Try the live demo</Button>
-            <Button to="/spatial#twins" variant="ghost">Plot Twin vs Property Twin</Button>
           </div>
         </div>
         <CommunityAerial />

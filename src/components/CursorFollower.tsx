@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 
 const INTERACTIVE = 'a, button, [role="button"], label, summary, .res, .plot'
 const SPOTLIGHT = '.card, .tile, .panel, .article, .paper-card, .stat, .res, .practice-model, .practice-twin'
-const MAGNETIC = '.btn, .magnetic, .menu-toggle'
 
 export function CursorFollower() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -12,7 +11,6 @@ export function CursorFollower() {
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const cursor = rootRef.current
     const dot = dotRef.current
     const ring = ringRef.current
@@ -27,14 +25,6 @@ export function CursorFollower() {
     let rx = x
     let ry = y
     let frame = 0
-    let magnet: HTMLElement | null = null
-
-    const releaseMagnet = () => {
-      if (magnet) magnet.style.translate = ''
-      magnet = null
-    }
-
-    let hero: HTMLElement | null = null
     let pending: Element | null = null
     let dirty = false
 
@@ -56,13 +46,6 @@ export function CursorFollower() {
     const process = () => {
       dirty = false
 
-      // Parallax vars scoped to the hero (not <html>) so a move doesn't restyle the whole document.
-      if (!hero || !hero.isConnected) hero = document.querySelector<HTMLElement>('.hero')
-      if (hero) {
-        hero.style.setProperty('--px', ((x / window.innerWidth) * 2 - 1).toFixed(3))
-        hero.style.setProperty('--py', ((y / window.innerHeight) * 2 - 1).toFixed(3))
-      }
-
       const target = pending
       if (!target?.closest) return
 
@@ -71,16 +54,6 @@ export function CursorFollower() {
         const box = surface.getBoundingClientRect()
         surface.style.setProperty('--mx', `${x - box.left}px`)
         surface.style.setProperty('--my', `${y - box.top}px`)
-      }
-
-      const pull = reduce ? null : target.closest<HTMLElement>(MAGNETIC)
-      if (pull !== magnet) releaseMagnet()
-      if (pull) {
-        magnet = pull
-        const box = pull.getBoundingClientRect()
-        const dx = x - (box.left + box.width / 2)
-        const dy = y - (box.top + box.height / 2)
-        pull.style.translate = `${dx * 0.2}px ${dy * 0.32}px`
       }
 
       const labelled = target.closest<HTMLElement>('[data-cursor]')
@@ -101,7 +74,6 @@ export function CursorFollower() {
     }
     const onLeave = () => {
       html.classList.remove('cursor-visible')
-      releaseMagnet()
     }
 
     const loop = () => {
@@ -130,7 +102,6 @@ export function CursorFollower() {
 
     return () => {
       cancelAnimationFrame(frame)
-      releaseMagnet()
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)

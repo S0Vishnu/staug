@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Button } from '../components/Button'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { HeroMissing, IconCube, IconMedia, IconPeople } from '../illustrations/scenes'
-import { pages } from '../seo/site'
 
 const ways = [
   {
@@ -39,7 +37,6 @@ export function NotFoundPage() {
       <PageMeta page="notFound" />
       <section className="container hero grid-2">
         <div className="stack stack-lg">
-          <Breadcrumbs items={pages.notFound.crumbs} />
           <p className="eyebrow">404</p>
           <h1 className="display display-hero">This page is not on STAUG.</h1>
           <p className="lede measure-sm">

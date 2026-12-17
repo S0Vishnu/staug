@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Button } from '../components/Button'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
-import { pages } from '../seo/site'
 import { padNumber, roles } from '../data/talent'
 import { HeroStaff } from '../illustrations/scenes'
 import '../styles/talent.css'
@@ -87,7 +85,6 @@ const reasonsToChoose = [
   ['Scalable workforce solutions', 'Expand technical capability as your business and project requirements evolve.'],
 ]
 
-const workforce = ['Employees', 'Contractors', 'Temporary workers']
 
 export function StaffPage() {
   return (
@@ -95,7 +92,6 @@ export function StaffPage() {
       <PageMeta page="staff" />
       <section className="container hero grid-2">
         <div className="stack stack-lg">
-          <Breadcrumbs items={pages.staff.crumbs} />
           <p className="kicker">
             <span className="mark">STAUG</span> · Staffing
           </p>
@@ -128,14 +124,6 @@ export function StaffPage() {
           <h2 className="display display-md measure">
             Flexibility to scale your workforce up or down — with pre-screened, qualified candidates that save you time and effort.
           </h2>
-          <div className="stat-row">
-            {workforce.map((label, index) => (
-              <div key={label} className="stat">
-                <span className="index">{padNumber(index + 1)}</span>
-                <strong>{label}</strong>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

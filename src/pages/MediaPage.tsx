@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react'
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Button } from '../components/Button'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { HeroMedia } from '../illustrations/scenes'
-import { pages } from '../seo/site'
 
 const capabilities: { title: string; body: string; icon: ReactNode }[] = [
   {
@@ -110,7 +108,6 @@ export function MediaPage() {
       <PageMeta page="media" />
       <section className="container hero grid-2">
         <div className="stack stack-lg">
-          <Breadcrumbs items={pages.media.crumbs} />
           <p className="kicker">
             <span className="mark">STAUG</span> · <span className="mark">M</span>edia &amp; <span className="mark">D</span>igital <span className="mark">M</span>arketing
           </p>

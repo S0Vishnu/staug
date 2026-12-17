@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Breadcrumbs } from '../components/Breadcrumbs'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { IconCube, IconMedia, IconPeople } from '../illustrations/scenes'
-import { pages, SITE_EMAIL } from '../seo/site'
+import { SITE_EMAIL } from '../seo/site'
 
 const principles = [
   {
@@ -29,7 +28,6 @@ export function AboutPage() {
       <PageMeta page="about" />
       <section className="container hero grid-2">
         <div className="stack stack-lg">
-          <Breadcrumbs items={pages.about.crumbs} />
           <p className="eyebrow">About us</p>
           <h1 className="display display-hero">
             Three specialised practices. <em>One standard of precision.</em>
