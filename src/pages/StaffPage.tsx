@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from '../components/Button'
+import { EvenGrid } from '../components/EvenGrid'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { padNumber, roles } from '../data/talent'
@@ -180,7 +181,7 @@ export function StaffPage() {
           <p className="eyebrow">What you gain with STAUG</p>
           <h2 className="display display-md">Our flexible staffing model enables you to</h2>
         </div>
-        <div className="tile-grid">
+        <EvenGrid className="tile-grid" maxCols={4}>
           {gains.map((item) => (
             <article key={item.title} className="tile">
               {item.icon}
@@ -188,7 +189,7 @@ export function StaffPage() {
               <p>{item.body}</p>
             </article>
           ))}
-        </div>
+        </EvenGrid>
       </section>
 
       <section className="band">
@@ -225,7 +226,7 @@ export function StaffPage() {
               We understand your technical requirements, identify suitable professionals and enable a smooth integration into your existing work environment.
             </p>
           </div>
-          <div className="paper-grid">
+          <EvenGrid className="paper-grid" maxCols={3}>
             {reasonsToChoose.map(([title, body]) => (
               <article key={title} className="paper-card">
                 <span className="rule" />
@@ -233,7 +234,7 @@ export function StaffPage() {
                 <p>{body}</p>
               </article>
             ))}
-          </div>
+          </EvenGrid>
         </div>
       </section>
 
@@ -242,7 +243,7 @@ export function StaffPage() {
           <p className="eyebrow">Flexible engagement models</p>
           <h2 className="display display-lg">Choose how you work with us.</h2>
         </div>
-        <div className="grid-cards">
+        <EvenGrid className="grid-cards" maxCols={3}>
           <article className="panel">
             <h3 className="serif-title" style={{ fontSize: 38 }}>Project-Based Engagement</h3>
             <p className="mark" style={{ margin: 0 }}>Outcome-driven. Deliverable-focused.</p>
@@ -275,7 +276,7 @@ export function StaffPage() {
               <p className="body" style={{ marginTop: 6 }}>Startups, SMEs and enterprises needing extra technical capacity, specialised skills or consistent development support over a specific period.</p>
             </div>
           </article>
-        </div>
+        </EvenGrid>
       </section>
 
       <section id="cta" className="band">

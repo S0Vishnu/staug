@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button } from '../components/Button'
+import { EvenGrid } from '../components/EvenGrid'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { HeroMedia } from '../illustrations/scenes'
@@ -136,7 +137,7 @@ export function MediaPage() {
               Every channel works harder when brand storytelling, 3D/digital twin visuals and performance media share one strategy.
             </p>
           </div>
-          <div className="tile-grid">
+          <EvenGrid className="tile-grid" maxCols={4}>
             {capabilities.map((item) => (
               <article key={item.title} className="tile">
                 {item.icon}
@@ -144,7 +145,7 @@ export function MediaPage() {
                 <p className="body" style={{ fontSize: 15 }}>{item.body}</p>
               </article>
             ))}
-          </div>
+          </EvenGrid>
         </div>
       </section>
 
@@ -153,7 +154,7 @@ export function MediaPage() {
           <p className="eyebrow">How we partner</p>
           <h2 className="display display-lg">From launch sprints to ongoing growth.</h2>
         </div>
-        <div className="grid-cards">
+        <EvenGrid className="grid-cards" maxCols={3}>
           {tracks.map((track) => (
             <article key={track.title} className={track.featured ? 'article is-featured' : 'article'}>
               <p className="fine">{track.no}</p>
@@ -167,7 +168,7 @@ export function MediaPage() {
               </ul>
             </article>
           ))}
-        </div>
+        </EvenGrid>
       </section>
 
       <section className="band">

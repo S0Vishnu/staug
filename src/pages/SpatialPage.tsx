@@ -1,4 +1,5 @@
 import { Button } from '../components/Button'
+import { EvenGrid } from '../components/EvenGrid'
 import { ContactSection } from '../components/ContactSection'
 import { PageMeta } from '../components/PageMeta'
 import { PlotTwin } from '../features/spatial/PlotTwin'
@@ -53,7 +54,7 @@ export function SpatialPage() {
             <p className="eyebrow">Two digital twins</p>
             <h2 className="display display-lg">From the master plot to the last cushion.</h2>
           </div>
-          <div className="grid-cards">
+          <EvenGrid className="grid-cards" maxCols={3}>
             <article className="article">
               <IconPlot />
               <p className="fine">TWIN 01</p>
@@ -80,7 +81,7 @@ export function SpatialPage() {
                 ))}
               </ul>
             </article>
-          </div>
+          </EvenGrid>
         </div>
       </section>
 
@@ -92,7 +93,7 @@ export function SpatialPage() {
           </div>
           <p className="body measure-sm">Share what you already have. We translate it into an accurate, on-brand twin — no site visit required.</p>
         </div>
-        <div className="tile-grid">
+        <EvenGrid className="tile-grid" maxCols={4}>
           {sources.map(([label, path]) => (
             <div key={label} className="tile">
               <svg className="icon" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -101,7 +102,7 @@ export function SpatialPage() {
               <span style={{ fontWeight: 600 }}>{label}</span>
             </div>
           ))}
-        </div>
+        </EvenGrid>
       </section>
 
       <section id="plot-demo" className="band">
@@ -140,7 +141,7 @@ export function SpatialPage() {
             Beyond land and buildings — interactive 1:1 product twins and real-time configurators built from your CAD models, material swatches and technical specs.
           </p>
         </div>
-        <div className="grid-cards">
+        <EvenGrid className="grid-cards" maxCols={3}>
           <article className="article">
             <IconProduct />
             <p className="fine">TWIN 03</p>
@@ -177,7 +178,7 @@ export function SpatialPage() {
               ))}
             </ul>
           </article>
-        </div>
+        </EvenGrid>
         <ProductConfigurator />
       </section>
 
