@@ -11,7 +11,6 @@ const links: Item[] = [
   { to: '/spatial', label: 'Digital Twin' },
   { to: '/media', label: 'Media' },
   { to: '/about', label: 'About us' },
-  { to: '#contact', label: 'Contact' },
 ]
 
 function ctaFor(pathname: string) {
@@ -26,15 +25,6 @@ function NavItem({ item, className = 'navlink', children }: { item: Item; classN
   const [path, fragment] = item.to.split('#')
   const target = path || '/'
   const content = children ?? item.label
-
-  if (item.to.startsWith('#')) {
-    const active = hash === item.to
-    return (
-      <Link to={{ hash: item.to.slice(1) }} className={active ? `${className} is-active` : className}>
-        {content}
-      </Link>
-    )
-  }
 
   if (fragment) {
     const active = pathname === target && hash === `#${fragment}`
@@ -56,13 +46,24 @@ function NavItem({ item, className = 'navlink', children }: { item: Item; classN
   )
 }
 
-function useScrollChrome(progressRef: RefObject<HTMLSpanElement | null>) {
+function useScrollChrome(progressRef: RefObject<HTMLSpanElement | null>, anchor: string) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
+  // After an anchor jump (e.g. Contact) the smooth scroll runs downward; keep the nav visible so the
+  // active link stays on screen instead of auto-hiding.
+  const pinnedUntil = useRef(0)
+  const anchoredAt = useRef(0)
+
+  useEffect(() => {
+    if (!anchor) return
+    anchoredAt.current = performance.now()
+    pinnedUntil.current = anchoredAt.current + 1800
+  }, [anchor])
 
   useEffect(() => {
     let last = window.scrollY
     let frame = 0
+    let settle = 0
 
     const update = () => {
       frame = 0
@@ -72,8 +73,17 @@ function useScrollChrome(progressRef: RefObject<HTMLSpanElement | null>) {
         progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`
       }
       setScrolled(y > 24)
+      const now = performance.now()
+      const pinned = now < pinnedUntil.current
+      // Keep the pin alive for as long as the anchor scroll is still producing scroll events.
+      if (pinned) pinnedUntil.current = now + 500
+      // However the anchor scroll ends (late layout shifts included), land with the nav revealed.
+      if (now - anchoredAt.current < 8000) {
+        window.clearTimeout(settle)
+        settle = window.setTimeout(() => setHidden(false), 250)
+      }
       if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 320)
+        setHidden(y > last && y > 320 && !pinned)
         last = y
       }
     }
@@ -87,6 +97,7 @@ function useScrollChrome(progressRef: RefObject<HTMLSpanElement | null>) {
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
@@ -102,7 +113,7 @@ export function SiteHeader() {
   const [openKey, setOpenKey] = useState<string | null>(null)
   const open = openKey === locationKey
   const progressRef = useRef<HTMLSpanElement>(null)
-  const { scrolled, hidden } = useScrollChrome(progressRef)
+  const { scrolled, hidden } = useScrollChrome(progressRef, hash)
   const headerRef = useRef<HTMLElement>(null)
   const concealed = hidden && !open
 
@@ -120,6 +131,21 @@ export function SiteHeader() {
       window.removeEventListener('resize', sync)
     }
   }, [concealed, scrolled])
+
+  // Real header height (it can exceed the --header token when the nav wraps) so heroes fit the first screen exactly.
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    const html = document.documentElement
+    const sync = () => html.style.setProperty('--header-h', `${header.offsetHeight}px`)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(header)
+    return () => {
+      observer.disconnect()
+      html.style.removeProperty('--header-h')
+    }
+  }, [])
 
   useEffect(() => {
     const html = document.documentElement
@@ -141,6 +167,10 @@ export function SiteHeader() {
 
   return (
     <>
+      {/* Outside the header so it stays pinned to the top of the screen when the header auto-hides. */}
+      <span className="scroll-progress" aria-hidden="true">
+        <span ref={progressRef} />
+      </span>
       <header ref={headerRef} className={classes}>
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label="STAUG home">
@@ -172,9 +202,6 @@ export function SiteHeader() {
             </span>
           </button>
         </div>
-        <span className="scroll-progress" aria-hidden="true">
-          <span ref={progressRef} />
-        </span>
       </header>
 
       <div id="mobile-menu" className={open ? 'mobile-menu is-open' : 'mobile-menu'} inert={!open}>

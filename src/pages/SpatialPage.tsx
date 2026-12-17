@@ -31,16 +31,17 @@ export function SpatialPage() {
       <section className="container hero grid-2">
         <div className="stack stack-lg">
           <p className="kicker">
-            <span className="mark">STAUG</span> · Digital Twin
+            STAUG · Digital Twin
           </p>
           <h1 className="display display-xl">
-            Let buyers walk through it <em>before it’s built.</em>
+            Let people explore it <em>before it’s built.</em>
           </h1>
           <p className="lede measure-sm">
-            We create 3D digital twins of real estate — plotted land layouts with live plot availability, and apartment projects with photoreal 360° interiors — built from your brochure, CAD layouts, palettes, unit plans, floor plans and amenity designs, exactly as the builder planned.
+            We create interactive 3D digital twins of spaces, properties and products — built from the CAD files, drawings and documents you already have, so customers can walk through, configure and decide before anything is made.
           </p>
           <div className="cluster">
             <Button to="/spatial#demo">Try the live demo</Button>
+            <Button to="/spatial#twins" variant="ghost">Explore Digital Twin services</Button>
           </div>
         </div>
         <CommunityAerial />

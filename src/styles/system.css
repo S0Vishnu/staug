@@ -164,10 +164,8 @@ a:hover {
 
 .hero {
   padding-block: clamp(32px, 5vh, 64px) clamp(28px, 4vh, 56px);
-}
-
-.hero-landing {
-  min-height: calc(100svh - var(--header));
+  /* Every page hero fills the first screen (viewport minus the sticky header). */
+  min-height: calc(100svh - var(--header-h, var(--header)));
   box-sizing: border-box;
   align-content: center;
 }
@@ -813,11 +811,12 @@ h3 {
 .is-scrolled .header-inner { padding-block: 12px; }
 
 .scroll-progress {
-  position: absolute;
+  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 1px;
+  z-index: 90;
+  height: 3px;
   pointer-events: none;
 }
 

@@ -109,7 +109,7 @@ export function MediaPage() {
       <section className="container hero grid-2">
         <div className="stack stack-lg">
           <p className="kicker">
-            <span className="mark">STAUG</span> · <span className="mark">M</span>edia &amp; <span className="mark">D</span>igital <span className="mark">M</span>arketing
+            STAUG · Media &amp; Digital Marketing
           </p>
           <h1 className="display display-xl">
             Digital marketing built for <em>measurable demand.</em>

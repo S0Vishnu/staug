@@ -93,7 +93,7 @@ export function StaffPage() {
       <section className="container hero grid-2">
         <div className="stack stack-lg">
           <p className="kicker">
-            <span className="mark">STAUG</span> · Staffing
+            STAUG · Staffing
           </p>
           <h1 className="display display-xl">
             Build Faster.
