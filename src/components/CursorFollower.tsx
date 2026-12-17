@@ -34,21 +34,36 @@ export function CursorFollower() {
       magnet = null
     }
 
+    let hero: HTMLElement | null = null
+    let pending: Element | null = null
+    let dirty = false
+
+    // Cheap: just record the pointer. All DOM reads/writes happen once per frame in loop().
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
       x = event.clientX
       y = event.clientY
+      pending = event.target as Element | null
+      dirty = true
 
       if (!html.classList.contains('cursor-visible')) {
         rx = x
         ry = y
         html.classList.add('cursor-visible')
       }
+    }
 
-      html.style.setProperty('--px', ((x / window.innerWidth) * 2 - 1).toFixed(3))
-      html.style.setProperty('--py', ((y / window.innerHeight) * 2 - 1).toFixed(3))
+    const process = () => {
+      dirty = false
 
-      const target = event.target as Element | null
+      // Parallax vars scoped to the hero (not <html>) so a move doesn't restyle the whole document.
+      if (!hero || !hero.isConnected) hero = document.querySelector<HTMLElement>('.hero')
+      if (hero) {
+        hero.style.setProperty('--px', ((x / window.innerWidth) * 2 - 1).toFixed(3))
+        hero.style.setProperty('--py', ((y / window.innerHeight) * 2 - 1).toFixed(3))
+      }
+
+      const target = pending
       if (!target?.closest) return
 
       const surface = target.closest<HTMLElement>(SPOTLIGHT)
@@ -71,8 +86,9 @@ export function CursorFollower() {
       const labelled = target.closest<HTMLElement>('[data-cursor]')
       const field = target.closest('input, textarea, select')
       const state = field ? 'text' : labelled ? 'label' : target.closest(INTERACTIVE) ? 'hover' : ''
-      cursor.dataset.state = state
-      cursor.dataset.tone = target.closest('.paper, .confirm, .form') ? 'ink' : ''
+      if (cursor.dataset.state !== state) cursor.dataset.state = state
+      const tone = target.closest('.paper, .confirm, .form') ? 'ink' : ''
+      if (cursor.dataset.tone !== tone) cursor.dataset.tone = tone
       const text = labelled?.dataset.cursor ?? ''
       if (label.textContent !== text) label.textContent = text
     }
@@ -89,8 +105,17 @@ export function CursorFollower() {
     }
 
     const loop = () => {
-      rx += (x - rx) * 0.16
-      ry += (y - ry) * 0.16
+      if (dirty) process()
+      // Ring catches up fast (0.16 felt laggy); snap once it is within half a pixel.
+      const dx = x - rx
+      const dy = y - ry
+      if (dx * dx + dy * dy < 0.25) {
+        rx = x
+        ry = y
+      } else {
+        rx += dx * 0.45
+        ry += dy * 0.45
+      }
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
       frame = requestAnimationFrame(loop)

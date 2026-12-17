@@ -111,7 +111,7 @@ export function IconMedia() {
 export function HeroMedia() {
   return (
     <Scene
-      src="/illustrations/hero-media.png?v=3d"
+      src="/illustrations/hero-media.png?v=3e"
       alt="Ascending gold architectural bars with a growth trajectory line and flowing gold waves"
       caption="Media · Campaigns · Conversion"
     />

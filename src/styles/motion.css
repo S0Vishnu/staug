@@ -195,8 +195,8 @@ html.cursor-visible .cursor { opacity: 1; }
   border-radius: 50%;
   border: 1px solid rgba(216, 184, 101, 0.55);
   transition:
-    transform 0.45s var(--ease-out),
-    background 0.3s ease,
+    transform 0.2s var(--ease-out),
+    background 0.2s ease,
     border-color 0.3s ease,
     opacity 0.3s ease;
 }
